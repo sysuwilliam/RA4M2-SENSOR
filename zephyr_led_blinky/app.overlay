@@ -1,0 +1,29 @@
+/
+{
+	user_leds {
+		compatible = "gpio-leds";
+
+		user_led0: user_led0 {
+			gpios = <&ioport0 2 GPIO_ACTIVE_HIGH>;
+			label = "USER_LED0_P002";
+		};
+
+		user_led1: user_led1 {
+			gpios = <&ioport1 3 GPIO_ACTIVE_HIGH>;
+			label = "USER_LED1_P103";
+		};
+
+		user_led2: user_led2 {
+			gpios = <&ioport1 4 GPIO_ACTIVE_HIGH>;
+			label = "USER_LED2_P104";
+		};
+	};
+};
+
+&ioport0 {
+	status = "okay";
+};
+
+&ioport1 {
+	status = "okay";
+};

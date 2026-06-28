@@ -1,0 +1,49 @@
+/
+{
+	chosen {
+		zephyr,console = &uart9;
+		zephyr,shell-uart = &uart9;
+	};
+};
+
+&xtal {
+	clock-frequency = <DT_FREQ_M(12)>;
+	mosel = <0>;
+	status = "okay";
+};
+
+&pll {
+	clocks = <&xtal>;
+	div = <3>;
+	mul = <50 0>;
+	status = "okay";
+};
+
+&pll2 {
+	clocks = <&xtal>;
+	div = <2>;
+	mul = <40 0>;
+	status = "okay";
+};
+
+&pinctrl {
+	sci9_default: sci9_default {
+		group1 {
+			/* TXD9 RXD9 */
+			psels = <RA_PSEL(RA_PSEL_SCI_9, 1, 9)>,
+				<RA_PSEL(RA_PSEL_SCI_9, 1, 10)>;
+			drive-strength = "high";
+		};
+	};
+};
+
+&sci9 {
+	pinctrl-0 = <&sci9_default>;
+	pinctrl-names = "default";
+	status = "okay";
+
+	uart9: uart {
+		current-speed = <115200>;
+		status = "okay";
+	};
+};
